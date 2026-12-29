@@ -3,6 +3,9 @@ name: Build Android APK
 on:
   workflow_dispatch:
   workflow_call:
+  push:
+    branches:
+      - sharendr-branding
 
 env:
   FLUTTER_VERSION: "3.41.9"
