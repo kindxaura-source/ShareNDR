@@ -62,11 +62,11 @@ jobs:
           props = Path("app/android/key.properties")
           content = props.read_text(encoding="utf-8")
           required = ("keyAlias", "keyPassword", "storePassword")
-          missing = [key for key in required if not re.search(rf"(?m)^\\s*{re.escape(key)}\\s*=", content)]
+          missing = [key for key in required if not any(line.strip().startswith(key + "=") for line in content.splitlines())]
           if missing:
               print("::error::Signing properties missing required fields: " + ", ".join(missing))
               sys.exit(1)
-          content = re.sub(r"(?m)^\\s*storeFile\\s*=.*(?:\\n|$)", "", content)
+          content = "\\n".join(line for line in content.splitlines() if not line.strip().startswith("storeFile="))
           props.write_text(content.rstrip() + "\\nstoreFile=../../secrets/android-keystore.jks\\n", encoding="utf-8")
           PY
           else
@@ -76,7 +76,7 @@ jobs:
           import re, sys
           gradle = Path("app/android/app/build.gradle")
           source = gradle.read_text(encoding="utf-8")
-          updated, count = re.subn(r"release\\s*\\{\\s*signingConfig\\s+signingConfigs\\.release\\s*\\}", "release { }", source, count=1)
+          updated = source.replace("release { signingConfig signingConfigs.release }", "release { }", 1)\n          count = int(updated != source)
           if count != 1:
               print("::error::Could not safely disable release signing in the temporary build copy.")
               sys.exit(1)
