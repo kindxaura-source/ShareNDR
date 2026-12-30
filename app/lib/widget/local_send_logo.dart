@@ -6,16 +6,22 @@ class LocalSendLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final logo = const _ShareNdrMark(size: 200);
-    if (!withText) return logo;
+    const mark = _ShareNdrMark();
+    if (!withText) return mark;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        logo,
-        const SizedBox(height: 10),
+        mark,
+        const SizedBox(height: 12),
         const Text(
           'ShareNDR',
-          style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800, color: Color(0xFF0284C7)),
+          style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800, color: Color(0xFF0284C7), letterSpacing: -0.5),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 5),
+        const Text(
+          'Engineered by Nayandeep Roy',
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF64748B), letterSpacing: 0.2),
           textAlign: TextAlign.center,
         ),
       ],
@@ -24,13 +30,12 @@ class LocalSendLogo extends StatelessWidget {
 }
 
 class _ShareNdrMark extends StatelessWidget {
-  final double size;
-  const _ShareNdrMark({required this.size});
+  const _ShareNdrMark();
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size * 0.74,
+  Widget build(BuildContext context) => const SizedBox(
+        width: 220,
+        height: 147,
         child: CustomPaint(painter: _ShareNdrPainter()),
       );
 }
@@ -49,7 +54,7 @@ class _ShareNdrPainter extends CustomPainter {
     ]) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromPoints(p(line[0], line[1]), p(line[0] + line[2], line[1] + line[3])),
+          Rect.fromLTRB(line[0] * sx, line[1] * sy, (line[0] + line[2]) * sx, (line[1] + line[3]) * sy),
           Radius.circular(3 * sx),
         ),
         speed,
@@ -63,13 +68,13 @@ class _ShareNdrPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..shader = const LinearGradient(
         colors: [Color(0xFFFBBF24), Color(0xFFF97316), Color(0xFFEA580C)],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+      ).createShader(Offset.zero & size);
     final s = Path()
       ..moveTo(p(100, 22).dx, p(100, 22).dy)
       ..lineTo(p(68, 22).dx, p(68, 22).dy)
-      ..cubicTo(p(53, 22).dx, p(31, 31).dy, p(46, 31).dx, p(42, 42).dy, p(48, 42).dx, p(51, 51).dy)
+      ..cubicTo(p(53, 22).dx, p(46, 31).dy, p(46, 31).dx, p(48, 42).dy, p(48, 42).dx, p(50, 51).dy)
       ..cubicTo(p(60, 54).dx, p(74, 56).dy, p(89, 58).dx, p(96, 65).dy, p(96, 73).dx, p(96, 73).dy)
-      ..cubicTo(p(94, 84).dx, p(94, 84).dy, p(82, 88).dx, p(66, 88).dy, p(40, 88).dx, p(40, 88).dy);
+      ..cubicTo(p(94, 84).dx, p(82, 88).dy, p(66, 88).dx, p(40, 88).dy);
     canvas.drawPath(s, sPaint);
 
     final arrowPaint = Paint()
@@ -77,7 +82,7 @@ class _ShareNdrPainter extends CustomPainter {
       ..strokeWidth = 12 * sx
       ..strokeCap = StrokeCap.round
       ..shader = const LinearGradient(colors: [Color(0xFF0EA5E9), Color(0xFF1D4ED8)])
-          .createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+          .createShader(Offset.zero & size);
     canvas.drawLine(p(90, 22), p(122, 22), arrowPaint);
     final arrow = Path()
       ..moveTo(p(142, 22).dx, p(142, 22).dy)
