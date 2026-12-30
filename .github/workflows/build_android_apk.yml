@@ -75,7 +75,7 @@ jobs:
           content = props.read_text(encoding="utf-8")
 
           required = ("keyAlias", "keyPassword", "storePassword")
-          missing = [key for key in required if not re.search(rf"(?m)^\\s*{re.escape(key)}\\s*=", content)]
+          missing = [key for key in required if not re.search(rf"(?m)^\s*{re.escape(key)}\s*=", content)]
           if missing:
               print("::error::ANDROID_KEY_PROPERTIES is missing required signing fields: " + ", ".join(missing))
               sys.exit(1)
@@ -85,8 +85,8 @@ jobs:
 
           # The workflow places the keystore at /tmp/build/secrets. Gradle's
           # root project is /tmp/build/app/android, so this relative path is exact.
-          content = re.sub(r"(?m)^\\s*storeFile\\s*=.*(?:\\n|$)", "", content)
-          props.write_text(content.rstrip() + "\\nstoreFile=../../secrets/android-keystore.jks\\n", encoding="utf-8")
+          content = re.sub(r"(?m)^\s*storeFile\s*=.*(?:\n|$)", "", content)
+          props.write_text(content.rstrip() + "\nstoreFile=../../secrets/android-keystore.jks\n", encoding="utf-8")
           print("Release signing files validated; keystore path configured.")
           PY
 
