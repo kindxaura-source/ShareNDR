@@ -41,6 +41,7 @@ class _ShareNdrMark extends StatelessWidget {
 }
 
 class _ShareNdrPainter extends CustomPainter {
+  const _ShareNdrPainter();
   @override
   void paint(Canvas canvas, Size size) {
     final sx = size.width / 150;
