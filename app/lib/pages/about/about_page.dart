@@ -33,16 +33,16 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: 20),
           const LocalSendLogo(withText: true),
           Text(
-            '© ${DateTime.now().year} Tien Nam Do',
+            '© ${DateTime.now().year} by Nayandeep Roy',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
           Center(
             child: TextButton(
               onPressed: () async {
-                await launchUrl(Uri.parse('https://localsend.org'));
+                await launchUrl(Uri.parse('https://github.com/kindxaura-source/ShareNDR'));
               },
-              child: const Text('localsend.org'),
+              child: const Text('ShareNDR'),
             ),
           ),
           const SizedBox(height: 10),
