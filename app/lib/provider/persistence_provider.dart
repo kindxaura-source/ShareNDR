@@ -15,6 +15,7 @@ import 'package:localsend_app/util/native/autostart_helper.dart';
 import 'package:localsend_app/util/native/context_menu_helper.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/security_helper.dart';
+import 'package:localsend_app/util/alias_generator.dart';
 import 'package:localsend_app/util/shared_preferences/shared_preferences_file.dart';
 import 'package:localsend_app/util/shared_preferences/shared_preferences_portable.dart';
 import 'package:localsend_app/util/ui/animations_status.dart';
@@ -168,8 +169,8 @@ class PersistenceService {
       await prefs.setString(_showToken, const Uuid().v4());
     }
 
-    if (prefs.getString(_aliasKey) == null) {
-      await prefs.setString(_aliasKey, generateRandomAlias());
+    if (prefs.getString(_aliasKey) == null || prefs.getString(_aliasKey) == 'Cute Carrot') {
+      await prefs.setString(_aliasKey, 'ShareNDR');
     }
 
     if (prefs.getString(_securityContext) == null) {
