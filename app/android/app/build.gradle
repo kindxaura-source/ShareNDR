@@ -13,7 +13,7 @@ def flutterVersionCode = localProperties.getProperty('flutter.versionCode') ?: '
 def flutterVersionName = localProperties.getProperty('flutter.versionName') ?: '1.0'
 
 android {
-    namespace "com.sharendr.app"
+    namespace "org.sharendr_app"
     compileSdkVersion 36
     ndkVersion flutter.ndkVersion
     compileOptions {
@@ -23,7 +23,7 @@ android {
     kotlinOptions { jvmTarget = '17' }
     sourceSets { main.java.srcDirs += 'src/main/kotlin' }
     defaultConfig {
-        applicationId "com.sharendr.app"
+        applicationId "org.sharendr_app"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 37
         versionCode flutterVersionCode.toInteger()
