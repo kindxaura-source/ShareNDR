@@ -69,7 +69,7 @@ class _ShareNdrPainter extends CustomPainter {
       ..lineTo(p(68, 22).dx, p(68, 22).dy)
       ..cubicTo(p(53, 22).dx, p(31, 31).dy, p(46, 31).dx, p(42, 42).dy, p(48, 42).dx, p(51, 51).dy)
       ..cubicTo(p(60, 54).dx, p(74, 56).dy, p(89, 58).dx, p(96, 65).dy, p(96, 73).dx, p(96, 73).dy)
-      ..cubicTo(p(94, 84).dx, p(82, 88).dy, p(66, 88).dx, p(40, 88).dy);
+      ..cubicTo(p(94, 84).dx, p(94, 84).dy, p(82, 88).dx, p(66, 88).dy, p(40, 88).dx, p(40, 88).dy);
     canvas.drawPath(s, sPaint);
 
     final arrowPaint = Paint()
