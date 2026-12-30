@@ -66,8 +66,8 @@ jobs:
           if missing:
               print("::error::Signing properties missing required fields: " + ", ".join(missing))
               sys.exit(1)
-          content = "\\n".join(line for line in content.splitlines() if not line.strip().startswith("storeFile="))
-          props.write_text(content.rstrip() + "\\nstoreFile=../../secrets/android-keystore.jks\\n", encoding="utf-8")
+          content = "\n".join(line for line in content.splitlines() if not line.strip().startswith("storeFile="))
+          props.write_text(content.rstrip() + "\nstoreFile=../../secrets/android-keystore.jks\n", encoding="utf-8")
           PY
           else
             echo "::warning::Signing secrets unavailable; building an unsigned release APK."
