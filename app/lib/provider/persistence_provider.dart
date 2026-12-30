@@ -11,7 +11,6 @@ import 'package:localsend_app/model/persistence/quick_save_mode.dart';
 import 'package:localsend_app/model/persistence/receive_history_entry.dart';
 import 'package:localsend_app/model/send_mode.dart';
 import 'package:localsend_app/provider/window_dimensions_provider.dart';
-import 'package:localsend_app/util/alias_generator.dart';
 import 'package:localsend_app/util/native/autostart_helper.dart';
 import 'package:localsend_app/util/native/context_menu_helper.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
@@ -280,7 +279,12 @@ class PersistenceService {
   }
 
   String getAlias() {
-    return _prefs.getString(_aliasKey) ?? generateRandomAlias();
+    final savedAlias = _prefs.getString(_aliasKey);
+    if (savedAlias == null || savedAlias == 'Cute Carrot') {
+      _prefs.setString(_aliasKey, 'ShareNDR');
+      return 'ShareNDR';
+    }
+    return savedAlias;
   }
 
   Future<void> setAlias(String alias) async {
