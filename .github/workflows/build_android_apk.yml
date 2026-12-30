@@ -76,7 +76,8 @@ jobs:
           import re, sys
           gradle = Path("app/android/app/build.gradle")
           source = gradle.read_text(encoding="utf-8")
-          updated = source.replace("release { signingConfig signingConfigs.release }", "release { }", 1)\n          count = int(updated != source)
+          updated = source.replace("release { signingConfig signingConfigs.release }", "release { }", 1)
+          count = int(updated != source)
           if count != 1:
               print("::error::Could not safely disable release signing in the temporary build copy.")
               sys.exit(1)
