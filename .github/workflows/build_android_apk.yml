@@ -71,9 +71,9 @@ jobs:
           PY
           else
             echo "::warning::Signing secrets unavailable; generating a temporary test signing key."
-            mkdir -p app/android secrets
+            mkdir -p app/android app/secrets
             keytool -genkeypair -v \
-              -keystore secrets/sharendr-test-release.jks \
+              -keystore app/secrets/sharendr-test-release.jks \
               -storepass ShareNDR-Test-Only-2026 \
               -keypass ShareNDR-Test-Only-2026 \
               -alias sharendr \
@@ -83,7 +83,7 @@ jobs:
           storePassword=ShareNDR-Test-Only-2026
           keyPassword=ShareNDR-Test-Only-2026
           keyAlias=sharendr
-          storeFile=../../secrets/sharendr-test-release.jks
+          storeFile=../secrets/sharendr-test-release.jks
           EOF
           fi
 
